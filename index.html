@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sonsuz Notalar" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Sonsuz Notalar • Eser Takip</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --card2: #273549; --text: #f8fafc;
+      --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --err: #ef4444;
+      --border: rgba(255,255,255,0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+    .hidden { display: none !important; }
+
+    /* GİRİŞ EKRANI */
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .login-card {
+      width: 100%; max-width: 390px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px 22px; box-shadow: 0 20px 45px rgba(0,0,0,0.45); text-align: center;
+    }
+    .logo-badge {
+      width: 60px; height: 60px; border-radius: 16px; margin: 0 auto 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1); display: flex; align-items: center;
+      justify-content: center; font-size: 28px;
+    }
+    .login-card h1 { font-size: 20px; margin: 0 0 6px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+    .field { text-align: left; margin-bottom: 14px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: #0b1220; color: var(--text); font-size: 14px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .otp-input {
+      text-align: center; font-size: 22px !important; font-weight: 800; letter-spacing: 8px;
+    }
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 12px; font-weight: 700;
+      font-size: 14px; cursor: pointer; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
+    }
+    .btn-sec {
+      width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 12px;
+      font-weight: 600; font-size: 12.5px; cursor: pointer; background: transparent; color: var(--muted);
+      margin-top: 10px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .info-msg { color: var(--ok); font-size: 12.5px; margin-bottom: 12px; }
+    .err-msg { color: var(--err); font-size: 12.5px; margin-top: 12px; min-height: 18px; }
+
+    /* ÜST BAR & ÖZET KARTLAR */
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(15,23,42,0.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .top-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+    .top-actions { display: flex; gap: 8px; align-items: center; }
+    .pill-timer {
+      font-size: 11px; padding: 5px 9px; border-radius: 99px; background: rgba(56,189,248,0.14);
+      color: var(--accent); font-weight: 600;
+    }
+    .icon-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 6px 10px; font-size: 12px; cursor: pointer;
+    }
+    .search-row { display: flex; gap: 8px; }
+    .search-row input {
+      flex: 1; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 14px; outline: none;
+    }
+    .search-row select {
+      width: 125px; padding: 10px 8px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12.5px;
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 12px 16px 4px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 8px; text-align: center; cursor: pointer; transition: 0.15s;
+    }
+    .stat-card.active { border-color: var(--accent); background: rgba(56,189,248,0.12); }
+    .stat-num { font-size: 18px; font-weight: 800; }
+    .stat-lbl { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+
+    .chips { display: flex; gap: 7px; overflow-x: auto; padding: 10px 16px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap; padding: 7px 13px; border-radius: 99px; font-size: 12px; font-weight: 600;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+
+    .list { padding: 4px 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; cursor: pointer; }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .item-title { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .cat-tag { font-size: 10.5px; padding: 3px 8px; border-radius: 6px; background: var(--card2); color: var(--muted); white-space: nowrap; }
+    .first-line { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 5px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .b-pill { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; }
+    .b-ok { background: rgba(34,197,94,0.15); color: #4ade80; }
+    .b-no { background: rgba(239,68,68,0.15); color: #f87171; }
+    .meta-line { font-size: 11px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; }
+
+    .fab {
+      position: fixed; right: 18px; bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 56px; height: 56px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
+      font-size: 28px; box-shadow: 0 10px 25px rgba(14,165,233,0.45); cursor: pointer; z-index: 30;
+    }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 50;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .modal-sheet {
+      width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
+      background: var(--card); border-radius: 22px 22px 0 0; padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-top h2 { font-size: 17px; margin: 0; }
+    .switch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .sw-box {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 6px; text-align: center; cursor: pointer; user-select: none;
+    }
+    .sw-box.on { border-color: var(--ok); background: rgba(34,197,94,0.13); color: #4ade80; }
+    .sw-box span { display: block; font-size: 12px; font-weight: 700; margin-top: 4px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-btns { display: flex; gap: 10px; margin-top: 16px; }
+    .btn-del { background: rgba(239,68,68,0.16); color: #f87171; width: auto; padding: 13px 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. ŞİFRELİ + 2FA (GMAIL / AUTHENTICATOR) GİRİŞ EKRANI -->
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="logo-badge">🎵</div>
+      <h1>Sonsuz Notalar</h1>
+      <p>Şiir Kitabı • DistroKid • MESAM Eser Takip</p>
+
+      <!-- AŞAMA 1: ŞİFRE GİRİŞİ -->
+      <div id="step1Box">
+        <div class="field">
+          <label>Uygulama Giriş Şifresi</label>
+          <input type="password" id="pwdInput" placeholder="Şifrenizi girin..." onkeydown="if(event.key==='Enter')kodIste('email')" />
+        </div>
+        <button id="sendOtpBtn" class="btn" onclick="kodIste('email')">Gmail'ime Doğrulama Kodu Gönder</button>
+        <button class="btn-sec" onclick="kodIste('authenticator')">Google Authenticator Kodu Kullan</button>
+      </div>
+
+      <!-- AŞAMA 2: 6 HANELİ 2FA KODU -->
+      <div id="step2Box" class="hidden">
+        <div id="otpInfo" class="info-msg"></div>
+        <div class="field">
+          <label>6 Haneli Doğrulama Kodu</label>
+          <input type="text" id="otpInput" class="otp-input" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" onkeydown="if(event.key==='Enter')koduDogrula()" />
+        </div>
+        <button id="verifyBtn" class="btn" onclick="koduDogrula()">Doğrula ve Giriş Yap (12 Saat Açık)</button>
+        <button class="btn-sec" onclick="geriDon()">← Şifre Ekranına Dön / Yeniden Gönder</button>
+      </div>
+
+      <button id="installLoginBtn" class="icon-btn hidden" style="margin-top:14px;width:100%" onclick="uygulamaYukle()">📲 Ana Ekrana Uygulama Olarak Ekle</button>
+      <div id="loginErr" class="err-msg"></div>
+    </div>
+  </div>
+
+  <!-- 2. ANA UYGULAMA EKRANI -->
+  <div id="appView" class="hidden">
+    <header>
+      <div class="top-row">
+        <div class="top-title">🎵 Sonsuz Notalar</div>
+        <div class="top-actions">
+          <span id="timerBadge" class="pill-timer">--:--</span>
+          <button id="installTopBtn" class="icon-btn hidden" onclick="uygulamaYukle()">📲</button>
+          <button class="icon-btn" onclick="verileriYenile()">↻</button>
+          <button class="icon-btn" onclick="cikisYap(true)">Çıkış</button>
+        </div>
+      </div>
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="Eser adı, ilk dize, W-No, ISWC ara..." oninput="listeyiCiz()" />
+        <select id="catSelect" onchange="listeyiCiz()">
+          <option value="Özgün">Sadece Özgün</option>
+          <option value="ALL">Tüm Kategoriler</option>
+          <option value="Enstrümantal">Enstrümantal</option>
+          <option value="Türkü/Cover">Türkü / Cover</option>
+          <option value="Yabancı Versiyon">Yabancı Dil</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card" id="st_ALL" onclick="filtreSec('ALL')">
+        <div class="stat-num" id="numAll">0</div>
+        <div class="stat-lbl">Toplam</div>
+      </div>
+      <div class="stat-card" id="st_TAM" onclick="filtreSec('TAM')">
+        <div class="stat-num" style="color:#4ade80" id="numTam">0</div>
+        <div class="stat-lbl">3'ü Tamam</div>
+      </div>
+      <div class="stat-card" id="st_KITAP_EKSIK" onclick="filtreSec('KITAP_EKSIK')">
+        <div class="stat-num" style="color:#f59e0b" id="numKitapEksik">0</div>
+        <div class="stat-lbl">Kitapta Yok</div>
+      </div>
+      <div class="stat-card" id="st_MESAM_EKSIK" onclick="filtreSec('MESAM_EKSIK')">
+        <div class="stat-num" style="color:#f87171" id="numMesamEksik">0</div>
+        <div class="stat-lbl">MESAM Yok</div>
+      </div>
+    </div>
+
+    <div class="chips">
+      <div class="chip active" data-f="ALL" onclick="filtreSec('ALL')">Tümü</div>
+      <div class="chip" data-f="MESAM_EKSIK" onclick="filtreSec('MESAM_EKSIK')">⚠️ Yayında Ama MESAM'da Yok</div>
+      <div class="chip" data-f="KITAP_EKSIK" onclick="filtreSec('KITAP_EKSIK')">📖 Yayında Ama Kitapta Yok</div>
+      <div class="chip" data-f="DK_EKSIK" onclick="filtreSec('DK_EKSIK')">🎙️ Sadece Kitapta (Bestelenmemiş)</div>
+      <div class="chip" data-f="ISWC_BEKLEYEN" onclick="filtreSec('ISWC_BEKLEYEN')">⏳ ISWC Bekleyen</div>
+      <div class="chip" data-f="TAM" onclick="filtreSec('TAM')">✅ Üçü de Tamam</div>
+    </div>
+
+    <div id="eserListesi" class="list"></div>
+    <button class="fab" onclick="modalAc(null)">+</button>
+  </div>
+
+  <!-- 3. EKLEME / DÜZENLEME MODALI -->
+  <div id="editModal" class="modal-bg hidden" onclick="if(event.target===this)modalKapat()">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 id="modalBaslik">Eser Düzenle</h2>
+        <button class="icon-btn" onclick="modalKapat()">✕</button>
+      </div>
+
+      <input type="hidden" id="f_id" />
+      <div class="field">
+        <label>Eser / Şiir Adı</label>
+        <input type="text" id="f_ad" placeholder="Örn: Sessiz Çığlık" />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Kategori</label>
+          <select id="f_kategori">
+            <option value="Özgün">Özgün</option>
+            <option value="Enstrümantal">Enstrümantal</option>
+            <option value="Türkü/Cover">Türkü/Cover</option>
+            <option value="Yabancı Versiyon">Yabancı Versiyon</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Şiir Kitabı Sıra No</label>
+          <input type="number" id="f_kitapSira" placeholder="Örn: 136" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>İlk Dize</label>
+        <input type="text" id="f_ilkDize" placeholder="Şiirin / şarkının ilk satırı..." />
+      </div>
+
+      <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;">Platform Durumları (Dokunarak Aç/Kapat)</label>
+      <div class="switch-grid">
+        <div id="sw_kitap" class="sw-box" onclick="toggleSw('kitap')">📖<span>Şiir Kitabı</span></div>
+        <div id="sw_dk" class="sw-box" onclick="toggleSw('dk')">🎧<span>DistroKid</span></div>
+        <div id="sw_mesam" class="sw-box" onclick="toggleSw('mesam')">🏛️<span>MESAM</span></div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>Kitap Bölümü</label>
+          <select id="f_kitapBolum">
+            <option value="">Seçiniz...</option>
+            <option value="I. Bölüm - Vicdan Aynası">I. Bölüm - Vicdan Aynası</option>
+            <option value="II. Bölüm - Gönül Aynası">II. Bölüm - Gönül Aynası</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>DistroKid Versiyon / Not</label>
+          <input type="text" id="f_dkNot" placeholder="Single, Anadolu Rock, EP..." />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>MESAM Eser No</label>
+          <input type="text" id="f_mesamNo" placeholder="W-4855..." />
+        </div>
+        <div class="field">
+          <label>ISWC Kodu</label>
+          <input type="text" id="f_iswc" placeholder="T344..." />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Genel Notlar</label>
+        <textarea id="f_notlar" rows="2" placeholder="Ek açıklama veya hatırlatma..."></textarea>
+      </div>
+
+      <div class="modal-btns">
+        <button id="delBtn" class="btn btn-del hidden" onclick="eserSil()">Sil</button>
+        <button id="saveBtn" class="btn" onclick="eserKaydet()">Kaydet ve Güncelle</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== SADECE APPS SCRIPT URL'SİNİ YAPIŞTIR ====================
+    const API_URL = "https://script.google.com/macros/s/AKfycby1BpcfU6kwOlI0vWC7jByZ9sp-XfryEU_FCuViEq7cTC5M8EUfQ2AtusbMclRSbNNd2g/exec";
+    // ==============================================================================
+
+    let geciciSifre = "";
+    let tumEserler = [];
+    let aktifFiltre = "ALL";
+    let swState = { kitap: false, dk: false, mesam: false };
+    let deferredPrompt = null;
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+    // PWA kalıcı depolama isteği (iOS/Android'in 12 saat dolmadan oturumu silmesini engeller)
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installLoginBtn").classList.remove("hidden");
+      document.getElementById("installTopBtn").classList.remove("hidden");
+    });
+
+    async function uygulamaYukle() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    }
+
+    // PWA 12 SAAT KALICI OTURUM YÖNETİMİ (LocalStorage + Kalıcı Cookie Yedekli)
+    function oturumKaydet(token, expiresAt) {
+      const veri = JSON.stringify({ token: token, expiresAt: expiresAt });
+      try { localStorage.setItem("sn_session_v2", veri); } catch (_) {}
+      const kalanSn = Math.max(1, Math.floor((expiresAt - Date.now()) / 1000));
+      document.cookie = "sn_session_v2=" + encodeURIComponent(veri) + "; path=/; max-age=" + kalanSn + "; SameSite=Lax";
+    }
+
+    function oturumSil() {
+      try { localStorage.removeItem("sn_session_v2"); } catch (_) {}
+      document.cookie = "sn_session_v2=; path=/; max-age=0; SameSite=Lax";
+    }
+
+    function oturumAl() {
+      let raw = null;
+      try { raw = localStorage.getItem("sn_session_v2"); } catch (_) {}
+      if (!raw) {
+        const eslesme = document.cookie.match(/(?:^|;\s*)sn_session_v2=([^;]+)/);
+        if (eslesme) {
+          raw = decodeURIComponent(eslesme[1]);
+          try { localStorage.setItem("sn_session_v2", raw); } catch (_) {}
+        }
+      }
+      if (!raw) return null;
+      try {
+        const s = JSON.parse(raw);
+        if (!s.token || !s.expiresAt || Date.now() > Number(s.expiresAt)) {
+          oturumSil();
+          return null;
+        }
+        return s;
+      } catch (_) {
+        oturumSil();
+        return null;
+      }
+    }
+
+    window.onload = function () {
+      oturumKontrol();
+      setInterval(sureSayaciGuncelle, 15000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") sureSayaciGuncelle();
+      });
+    };
+
+    function oturumKontrol() {
+      const s = oturumAl();
+      if (s) {
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("appView").classList.remove("hidden");
+        sureSayaciGuncelle();
+        if (!tumEserler.length) verileriYenile();
+      } else {
+        document.getElementById("appView").classList.add("hidden");
+        document.getElementById("loginView").classList.remove("hidden");
+      }
+    }
+
+    function sureSayaciGuncelle() {
+      const s = oturumAl();
+      if (!s) {
+        if (!document.getElementById("appView").classList.contains("hidden")) cikisYap(false);
+        return;
+      }
+      const kalanMs = s.expiresAt - Date.now();
+      const saat = Math.floor(kalanMs / 3600000);
+      const dk = Math.floor((kalanMs % 3600000) / 60000);
+      document.getElementById("timerBadge").textContent = `🔓 ${saat}s ${dk}dk`;
+    }
+
+    async function apiIstek(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      return await res.json();
+    }
+
+    // 1. ADIM: ŞİFREYİ GÖNDER VE 2FA KODU İSTE
+    async function kodIste(method) {
+      const pwd = document.getElementById("pwdInput").value;
+      const errEl = document.getElementById("loginErr");
+      errEl.textContent = "";
+      if (!pwd) { errEl.textContent = "Lütfen önce uygulama şifrenizi girin."; return; }
+
+      const btn = document.getElementById("sendOtpBtn");
+      btn.disabled = true; btn.textContent = "Kontrol ediliyor...";
+      try {
+        const sonuc = await apiIstek({ action: "request_otp", password: pwd, method: method });
+        if (!sonuc.ok) {
+          errEl.textContent = sonuc.error || "Doğrulama başlatılamadı.";
+        } else {
+          geciciSifre = pwd;
+          document.getElementById("step1Box").classList.add("hidden");
+          document.getElementById("step2Box").classList.remove("hidden");
+          document.getElementById("otpInfo").textContent =
+            sonuc.mode === "authenticator"
+              ? "Google Authenticator uygulamasındaki 6 haneli kodu girin."
+              : `✓ ${sonuc.maskedEmail} adresine 6 haneli kod gönderildi.`;
+          document.getElementById("otpInput").value = "";
+          document.getElementById("otpInput").focus();
+        }
+      } catch (e) {
+        errEl.textContent = "Sunucuya ulaşılamadı. API_URL adresini kontrol edin.";
+      } finally {
+        btn.disabled = false; btn.textContent = "Gmail'ime Doğrulama Kodu Gönder";
+      }
+    }
+
+    // 2. ADIM: 6 HANELİ KODU DOĞRULA VE 12 SAATLİK OTURUMU AÇ
+    async function koduDogrula() {
+      const otp = document.getElementById("otpInput").value.trim();
+      const errEl = document.getElementById("loginErr");
+      errEl.textContent = "";
+      if (otp.length !== 6) { errEl.textContent = "Lütfen 6 haneli kodu eksiksiz girin."; return; }
+
+      const btn = document.getElementById("verifyBtn");
+      btn.disabled = true; btn.textContent = "Doğrulanıyor...";
+      try {
+        const sonuc = await apiIstek({ action: "verify_otp", password: geciciSifre, otp: otp });
+        if (!sonuc.ok) {
+          errEl.textContent = sonuc.error || "Kod doğrulanamadı.";
+        } else {
+          oturumKaydet(sonuc.token, sonuc.expiresAt);
+          geciciSifre = "";
+          document.getElementById("pwdInput").value = "";
+          document.getElementById("otpInput").value = "";
+          geriDon();
+          oturumKontrol();
+        }
+      } catch (e) {
+        errEl.textContent = "Bağlantı hatası oluştu.";
+      } finally {
+        btn.disabled = false; btn.textContent = "Doğrula ve Giriş Yap (12 Saat Açık)";
+      }
+    }
+
+    function geriDon() {
+      document.getElementById("loginErr").textContent = "";
+      document.getElementById("step2Box").classList.add("hidden");
+      document.getElementById("step1Box").classList.remove("hidden");
+    }
+
+    async function cikisYap(kullaniciIstegi) {
+      if (kullaniciIstegi && !confirm("Oturumu kapatmak istediğinize emin misiniz?")) return;
+      const s = oturumAl();
+      oturumSil();
+      tumEserler = [];
+      oturumKontrol();
+      if (s && s.token) {
+        apiIstek({ action: "logout", token: s.token }).catch(() => {});
+      }
+    }
+
+    async function verileriYenile() {
+      const s = oturumAl();
+      if (!s) return oturumKontrol();
+      const listEl = document.getElementById("eserListesi");
+      if (!tumEserler.length) listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:30px;">Veriler yükleniyor...</div>`;
+      try {
+        const sonuc = await apiIstek({ action: "list", token: s.token });
+        if (sonuc.authError) { oturumSil(); return oturumKontrol(); }
+        if (sonuc.ok) {
+          tumEserler = sonuc.items || [];
+          listeyiCiz();
+        }
+      } catch (e) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--err);padding:30px;">Bağlantı hatası oluştu. Yenile (↻) butonuna dokunun.</div>`;
+      }
+    }
+
+    function filtreSec(f) {
+      aktifFiltre = f;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.f === f));
+      document.querySelectorAll(".stat-card").forEach(c => c.classList.remove("active"));
+      const st = document.getElementById("st_" + f);
+      if (st) st.classList.add("active");
+      listeyiCiz();
+    }
+
+    function listeyiCiz() {
+      const kat = document.getElementById("catSelect").value;
+      const q = (document.getElementById("searchInput").value || "").toLocaleLowerCase("tr-TR").trim();
+      const katBazli = tumEserler.filter(e => kat === "ALL" ? true : e.kategori === kat);
+
+      document.getElementById("numAll").textContent = katBazli.length;
+      document.getElementById("numTam").textContent = katBazli.filter(e => e.kitapVar && e.dkVar && e.mesamVar).length;
+      document.getElementById("numKitapEksik").textContent = katBazli.filter(e => e.dkVar && !e.kitapVar).length;
+      document.getElementById("numMesamEksik").textContent = katBazli.filter(e => e.dkVar && !e.mesamVar).length;
+
+      const sonuc = katBazli.filter(e => {
+        if (aktifFiltre === "TAM" && !(e.kitapVar && e.dkVar && e.mesamVar)) return false;
+        if (aktifFiltre === "MESAM_EKSIK" && !(e.dkVar && !e.mesamVar)) return false;
+        if (aktifFiltre === "KITAP_EKSIK" && !(e.dkVar && !e.kitapVar)) return false;
+        if (aktifFiltre === "DK_EKSIK" && !(e.kitapVar && !e.dkVar)) return false;
+        if (aktifFiltre === "ISWC_BEKLEYEN" && !(e.mesamVar && !e.iswc)) return false;
+        if (!q) return true;
+        const metin = `${e.ad} ${e.ilkDize} ${e.mesamNo} ${e.iswc} ${e.dkNot} ${e.notlar}`.toLocaleLowerCase("tr-TR");
+        return metin.includes(q);
+      });
+
+      const listEl = document.getElementById("eserListesi");
+      if (!sonuc.length) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:32px;">Bu filtreye uygun eser bulunamadı.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = sonuc.map(e => `
+        <div class="item-card" onclick='modalAc(${JSON.stringify(e.id)})'>
+          <div class="item-head">
+            <div class="item-title">${e.kitapSira ? "#" + e.kitapSira + " • " : ""}${escapeHtml_(e.ad)}</div>
+            <span class="cat-tag">${escapeHtml_(e.kategori)}</span>
+          </div>
+          ${e.ilkDize ? `<div class="first-line">"${escapeHtml_(e.ilkDize)}"</div>` : ""}
+          <div class="badges">
+            <span class="b-pill ${e.kitapVar ? "b-ok" : "b-no"}">📖 Kitap: ${e.kitapVar ? "Var" : "Yok"}</span>
+            <span class="b-pill ${e.dkVar ? "b-ok" : "b-no"}">🎧 DistroKid: ${e.dkVar ? "Var" : "Yok"}</span>
+            <span class="b-pill ${e.mesamVar ? "b-ok" : "b-no"}">🏛️ MESAM: ${e.mesamVar ? "Var" : "Yok"}</span>
+          </div>
+          ${(e.mesamNo || e.dkNot || e.notlar) ? `
+            <div class="meta-line">
+              <span>${e.mesamNo ? "MESAM: " + escapeHtml_(e.mesamNo) + (e.iswc ? " • " + escapeHtml_(e.iswc) : " • ISWC Bekliyor") : (e.dkNot ? escapeHtml_(e.dkNot) : "")}</span>
+              <span>Düzenle ›</span>
+            </div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function toggleSw(key) {
+      swState[key] = !swState[key];
+      document.getElementById("sw_" + key).classList.toggle("on", swState[key]);
+    }
+
+    function modalAc(id) {
+      const item = id ? tumEserler.find(x => x.id === id) : null;
+      document.getElementById("modalBaslik").textContent = item ? "Eseri Güncelle" : "Yeni Eser Ekle";
+      document.getElementById("f_id").value = item ? item.id : "";
+      document.getElementById("f_ad").value = item ? item.ad : "";
+      document.getElementById("f_kategori").value = item ? item.kategori : "Özgün";
+      document.getElementById("f_kitapSira").value = item ? item.kitapSira : "";
+      document.getElementById("f_ilkDize").value = item ? item.ilkDize : "";
+      document.getElementById("f_kitapBolum").value = item ? item.kitapBolum : "";
+      document.getElementById("f_dkNot").value = item ? item.dkNot : "";
+      document.getElementById("f_mesamNo").value = item ? item.mesamNo : "";
+      document.getElementById("f_iswc").value = item ? item.iswc : "";
+      document.getElementById("f_notlar").value = item ? item.notlar : "";
+
+      swState = {
+        kitap: item ? Boolean(item.kitapVar) : false,
+        dk: item ? Boolean(item.dkVar) : false,
+        mesam: item ? Boolean(item.mesamVar) : false
+      };
+      ["kitap", "dk", "mesam"].forEach(k => document.getElementById("sw_" + k).classList.toggle("on", swState[k]));
+      document.getElementById("delBtn").classList.toggle("hidden", !item);
+      document.getElementById("editModal").classList.remove("hidden");
+    }
+
+    function modalKapat() { document.getElementById("editModal").classList.add("hidden"); }
+
+    async function eserKaydet() {
+      const s = oturumAl();
+      if (!s) return oturumKontrol();
+      const ad = document.getElementById("f_ad").value.trim();
+      if (!ad) { alert("Eser adı boş bırakılamaz."); return; }
+
+      const btn = document.getElementById("saveBtn");
+      btn.disabled = true; btn.textContent = "Kaydediliyor...";
+      try {
+        const item = {
+          id: document.getElementById("f_id").value,
+          ad: ad,
+          kategori: document.getElementById("f_kategori").value,
+          kitapSira: document.getElementById("f_kitapSira").value,
+          ilkDize: document.getElementById("f_ilkDize").value.trim(),
+          kitapVar: swState.kitap,
+          dkVar: swState.dk,
+          mesamVar: swState.mesam,
+          kitapBolum: document.getElementById("f_kitapBolum").value,
+          dkNot: document.getElementById("f_dkNot").value.trim(),
+          mesamNo: document.getElementById("f_mesamNo").value.trim(),
+          iswc: document.getElementById("f_iswc").value.trim(),
+          notlar: document.getElementById("f_notlar").value.trim()
+        };
+        const sonuc = await apiIstek({ action: "save", token: s.token, item: item });
+        if (sonuc.authError) { oturumSil(); return oturumKontrol(); }
+        if (sonuc.ok) {
+          tumEserler = sonuc.items;
+          modalKapat();
+          listeyiCiz();
+        } else {
+          alert(sonuc.error || "Kayıt hatası.");
+        }
+      } finally {
+        btn.disabled = false; btn.textContent = "Kaydet ve Güncelle";
+      }
+    }
+
+    async function eserSil() {
+      const id = document.getElementById("f_id").value;
+      if (!id || !confirm("Bu eseri listeden kalıcı olarak silmek istediğinize emin misiniz?")) return;
+      const s = oturumAl();
+      if (!s) return oturumKontrol();
+      const sonuc = await apiIstek({ action: "delete", token: s.token, id: id });
+      if (sonuc.ok) {
+        tumEserler = sonuc.items;
+        modalKapat();
+        listeyiCiz();
+      }
+    }
+
+    function escapeHtml_(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+  </script>
+</body>
+</html>
