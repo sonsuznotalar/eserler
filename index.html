@@ -10,7 +10,7 @@
   <link rel="manifest" href="/eserler/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/eserler/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/eserler/apple-touch-icon.png" />
-  <title>Sonsuz Notalar • Eser Takip</title>
+  <title>Sonsuz Notalar • Eser Takip v2</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -21,436 +21,186 @@
       --accent: #38bdf8;
       --ok: #22c55e;
       --warn: #f59e0b;
+      --info: #60a5fa;
+      --purple: #c084fc;
       --err: #ef4444;
       --border: rgba(255, 255, 255, 0.08);
     }
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* GİRİŞ EKRANI */
-    .login-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+    .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
     .login-card {
-      width: 100%;
-      max-width: 390px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 22px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      text-align: center;
+      width: 100%; max-width: 390px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px 22px; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45); text-align: center;
     }
-    .logo-img {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      margin: 0 auto 12px;
-      display: block;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    .logo-img { width: 68px; height: 68px; border-radius: 18px; margin: 0 auto 12px; display: block; }
+    .login-card h1 { font-size: 20px; margin: 0 0 6px; }
+    .login-card p { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+    .field { text-align: left; margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: #0b1220; color: var(--text); font-size: 14px; outline: none;
     }
-    .login-card h1 {
-      font-size: 20px;
-      margin: 0 0 6px;
-    }
-    .login-card p {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0 0 20px;
-    }
-    .field {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 12px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #0b1220;
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--accent);
-    }
-    .otp-input {
-      text-align: center;
-      font-size: 22px !important;
-      font-weight: 800;
-      letter-spacing: 8px;
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .otp-input { text-align: center; font-size: 22px !important; font-weight: 800; letter-spacing: 8px; }
     .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      color: #fff;
+      width: 100%; padding: 13px; border: none; border-radius: 12px; font-weight: 700;
+      font-size: 14px; cursor: pointer; background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
     }
     .btn-sec {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 12.5px;
-      cursor: pointer;
-      background: transparent;
-      color: var(--muted);
-      margin-top: 10px;
+      width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 12px;
+      font-weight: 600; font-size: 12.5px; cursor: pointer; background: transparent; color: var(--muted); margin-top: 10px;
     }
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    .info-msg {
-      color: var(--ok);
-      font-size: 12.5px;
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-    .err-msg {
-      color: var(--err);
-      font-size: 12.5px;
-      margin-top: 12px;
-      min-height: 18px;
-      line-height: 1.4;
-    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .info-msg { color: var(--ok); font-size: 12.5px; margin-bottom: 12px; line-height: 1.4; }
+    .err-msg { color: var(--err); font-size: 12.5px; margin-top: 12px; min-height: 18px; line-height: 1.4; }
 
-    /* ÜST BAR & ÖZET KARTLAR */
+    /* ÜST BAR */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(15, 23, 42, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      position: sticky; top: 0; z-index: 20; background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      padding: calc(11px + env(safe-area-inset-top)) 14px 11px;
     }
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-    .top-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-    }
-    .top-logo {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-    }
-    .top-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; gap: 6px; }
+    .top-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; }
+    .top-logo { width: 26px; height: 26px; border-radius: 7px; }
+    .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .pill-timer {
-      font-size: 11px;
-      padding: 5px 9px;
-      border-radius: 99px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      font-weight: 600;
+      font-size: 10.5px; padding: 5px 8px; border-radius: 99px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent); font-weight: 700;
     }
     .icon-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      cursor: pointer;
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 6px 9px; font-size: 12px; cursor: pointer; font-weight: 600;
     }
-    .search-row {
-      display: flex;
-      gap: 8px;
-    }
+    .search-row { display: flex; gap: 7px; }
     .search-row input {
-      flex: 1;
-      padding: 10px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
+      flex: 1; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 13.5px; outline: none; min-width: 0;
     }
     .search-row select {
-      width: 128px;
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12.5px;
+      width: 116px; padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 12px;
     }
+    .sub-bar { display: flex; gap: 7px; margin-top: 7px; align-items: center; justify-content: space-between; }
+    .sub-bar select {
+      flex: 1; padding: 7px 9px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card2); color: var(--text); font-size: 12px;
+    }
+    .count-lbl { font-size: 11.5px; color: var(--muted); white-space: nowrap; font-weight: 600; }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 12px 16px 4px;
-    }
+    /* ÖZET KARTLAR */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 11px 14px 3px; }
     .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.15s;
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px;
+      padding: 9px 6px; text-align: center; cursor: pointer;
     }
-    .stat-card.active {
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
-    }
-    .stat-num {
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .stat-lbl {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+    .stat-card.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .stat-num { font-size: 17px; font-weight: 800; }
+    .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
 
-    .chips {
-      display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      padding: 10px 16px;
-      scrollbar-width: none;
-    }
-    .chips::-webkit-scrollbar {
-      display: none;
-    }
+    /* FİLTRE ÇİPLERİ */
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding: 9px 14px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
     .chip {
-      white-space: nowrap;
-      padding: 7px 13px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      cursor: pointer;
+      white-space: nowrap; padding: 7px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
     }
-    .chip.active {
-      background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
-    }
+    .chip.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
 
-    /* ESER LİSTESİ */
-    .list {
-      padding: 4px 16px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* LİSTE & KARTLAR */
+    .list { padding: 4px 14px 24px; display: flex; flex-direction: column; gap: 10px; }
+    .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px; }
+    .item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .item-title { font-size: 15px; font-weight: 700; line-height: 1.3; cursor: pointer; }
+    .head-right { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+    .cat-tag { font-size: 10px; padding: 3px 7px; border-radius: 6px; background: var(--card2); color: var(--muted); }
+    .mini-btn {
+      background: var(--card2); border: 1px solid var(--border); color: var(--text);
+      border-radius: 7px; padding: 3px 7px; font-size: 11px; cursor: pointer;
     }
-    .item-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      cursor: pointer;
+    .first-line { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 4px; cursor: pointer; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .s-pill {
+      font-size: 10.8px; font-weight: 700; padding: 5px 9px; border-radius: 8px;
+      cursor: pointer; border: 1px solid transparent; user-select: none;
     }
-    .item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .item-title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .cat-tag {
-      font-size: 10.5px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--card2);
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .first-line {
-      font-size: 12px;
-      color: var(--muted);
-      font-style: italic;
-      margin-top: 5px;
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 11px;
-    }
-    .b-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .b-ok {
-      background: rgba(34, 197, 94, 0.15);
-      color: #4ade80;
-    }
-    .b-no {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-    }
+    .s-ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; border-color: rgba(34, 197, 94, 0.28); }
+    .s-warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+    .s-info { background: rgba(96, 165, 250, 0.17); color: #93c5fd; border-color: rgba(96, 165, 250, 0.32); }
+    .s-purple { background: rgba(192, 132, 252, 0.18); color: #d8b4fe; border-color: rgba(192, 132, 252, 0.32); }
+    .s-err { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.25); }
+
     .meta-line {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 11px; color: var(--muted); margin-top: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .edit-link { color: var(--accent); font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .gufte-box {
+      margin-top: 9px; padding: 10px; border-radius: 10px; background: #0b1220;
+      border: 1px solid var(--border); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; color: #e2e8f0;
     }
 
-    /* YENİ EKLE FAB BUTONU */
+    /* FAB */
     .fab {
-      position: fixed;
-      right: 18px;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      color: #fff;
-      font-size: 28px;
-      box-shadow: 0 10px 25px rgba(14, 165, 233, 0.45);
-      cursor: pointer;
-      z-index: 30;
+      position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom));
+      width: 56px; height: 56px; border-radius: 50%; border: none;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff;
+      font-size: 28px; box-shadow: 0 10px 25px rgba(14, 165, 233, 0.45); cursor: pointer; z-index: 30;
     }
 
-    /* DÜZENLEME / EKLEME ALT MODAL */
+    /* MODALLAR */
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      z-index: 50;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 50;
+      display: flex; align-items: flex-end; justify-content: center;
     }
     .modal-sheet {
-      width: 100%;
-      max-width: 540px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: var(--card);
-      border-radius: 22px 22px 0 0;
-      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+      background: var(--card); border-radius: 22px 22px 0 0;
+      padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
     }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-top h2 { font-size: 17px; margin: 0; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .dup-warn {
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d; border-radius: 10px; padding: 9px 11px; font-size: 12px; margin-bottom: 12px;
     }
-    .modal-top h2 {
-      font-size: 17px;
-      margin: 0;
+    .modal-btns { display: flex; gap: 10px; margin-top: 14px; }
+    .btn-del { background: rgba(239, 68, 68, 0.16); color: #f87171; width: auto; padding: 13px 18px; }
+    .quick-opt {
+      width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px;
+      border-radius: 12px; border: 1px solid var(--border); background: #0b1220;
+      color: var(--text); font-size: 13.5px; font-weight: 600; cursor: pointer;
     }
-    .switch-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .sw-box {
-      background: #0b1220;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
-    }
-    .sw-box.on {
-      border-color: var(--ok);
-      background: rgba(34, 197, 94, 0.13);
-      color: #4ade80;
-    }
-    .sw-box span {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .modal-btns {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .btn-del {
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
-      width: auto;
-      padding: 13px 18px;
+    .toast {
+      position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom));
+      transform: translateX(-50%); background: #0284c7; color: #fff; padding: 9px 16px;
+      border-radius: 99px; font-size: 12.5px; font-weight: 700; z-index: 80;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. ŞİFRELİ + 2FA (GMAIL / AUTHENTICATOR) GİRİŞ EKRANI -->
+  <!-- 1. GİRİŞ EKRANI (ŞİFRE + 2FA) -->
   <div id="loginView" class="login-wrap">
     <div class="login-card">
       <img src="/eserler/icon-192.png" alt="Sonsuz Notalar" class="logo-img" />
       <h1>Sonsuz Notalar</h1>
-      <p>Şiir Kitabı • DistroKid • MESAM Eser Takip</p>
+      <p>Şiir Kitabı • DistroKid • MESAM Eser Takip v2</p>
 
-      <!-- AŞAMA 1: ŞİFRE GİRİŞİ -->
       <div id="step1Box">
         <div class="field">
           <label>Uygulama Giriş Şifresi</label>
@@ -460,7 +210,6 @@
         <button class="btn-sec" onclick="kodIste('authenticator')">Google Authenticator Kodu Kullan</button>
       </div>
 
-      <!-- AŞAMA 2: 6 HANELİ 2FA KODU -->
       <div id="step2Box" class="hidden">
         <div id="otpInfo" class="info-msg"></div>
         <div class="field">
@@ -487,12 +236,13 @@
         <div class="top-actions">
           <span id="timerBadge" class="pill-timer">--:--</span>
           <button id="installTopBtn" class="icon-btn hidden" onclick="uygulamaYukle()">📲</button>
-          <button class="icon-btn" onclick="verileriYenile()">↻</button>
+          <button class="icon-btn" title="CSV / Excel İndir" onclick="csvIndir()">📥</button>
+          <button class="icon-btn" title="Yenile" onclick="verileriYenile()">↻</button>
           <button class="icon-btn" onclick="cikisYap(true)">Çıkış</button>
         </div>
       </div>
       <div class="search-row">
-        <input type="search" id="searchInput" placeholder="Eser adı, ilk dize, W-No, ISWC ara..." oninput="listeyiCiz()" />
+        <input type="search" id="searchInput" placeholder="Eser, ilk dize, W-No, ISWC, not ara..." oninput="listeyiCiz()" />
         <select id="catSelect" onchange="listeyiCiz()">
           <option value="Özgün">Sadece Özgün</option>
           <option value="ALL">Tüm Kategoriler</option>
@@ -500,6 +250,15 @@
           <option value="Türkü/Cover">Türkü / Cover</option>
           <option value="Yabancı Versiyon">Yabancı Dil</option>
         </select>
+      </div>
+      <div class="sub-bar">
+        <select id="sortSelect" onchange="listeyiCiz()">
+          <option value="EKSİK_ONCE">Sırala: Önce Eksik / Bekleyenler</option>
+          <option value="SIRA_NO">Sırala: Kitap Sıra No (1 → 135)</option>
+          <option value="GUNCEL">Sırala: Son Güncellenen</option>
+          <option value="AZ">Sırala: Alfabetik (A → Z)</option>
+        </select>
+        <span id="resultCount" class="count-lbl">0 eser</span>
       </div>
     </header>
 
@@ -510,29 +269,30 @@
       </div>
       <div class="stat-card" id="st_TAM" onclick="filtreSec('TAM')">
         <div class="stat-num" style="color:#4ade80" id="numTam">0</div>
-        <div class="stat-lbl">3'ü Tamam</div>
+        <div class="stat-lbl">Tamam</div>
       </div>
-      <div class="stat-card" id="st_KITAP_EKSIK" onclick="filtreSec('KITAP_EKSIK')">
-        <div class="stat-num" style="color:#f59e0b" id="numKitapEksik">0</div>
-        <div class="stat-lbl">Kitapta Yok</div>
+      <div class="stat-card" id="st_MESAM_BEKLEYEN" onclick="filtreSec('MESAM_BEKLEYEN')">
+        <div class="stat-num" style="color:#fbbf24" id="numMesamBek">0</div>
+        <div class="stat-lbl">MESAM Onay</div>
       </div>
-      <div class="stat-card" id="st_MESAM_EKSIK" onclick="filtreSec('MESAM_EKSIK')">
-        <div class="stat-num" style="color:#f87171" id="numMesamEksik">0</div>
+      <div class="stat-card" id="st_MESAM_YOK" onclick="filtreSec('MESAM_YOK')">
+        <div class="stat-num" style="color:#f87171" id="numMesamYok">0</div>
         <div class="stat-lbl">MESAM Yok</div>
       </div>
     </div>
 
     <div class="chips">
       <div class="chip active" data-f="ALL" onclick="filtreSec('ALL')">Tümü</div>
-      <div class="chip" data-f="MESAM_EKSIK" onclick="filtreSec('MESAM_EKSIK')">⚠️ Yayında Ama MESAM'da Yok</div>
-      <div class="chip" data-f="KITAP_EKSIK" onclick="filtreSec('KITAP_EKSIK')">📖 Yayında Ama Kitapta Yok</div>
-      <div class="chip" data-f="DK_EKSIK" onclick="filtreSec('DK_EKSIK')">🎙️ Sadece Kitapta (Bestelenmemiş)</div>
-      <div class="chip" data-f="ISWC_BEKLEYEN" onclick="filtreSec('ISWC_BEKLEYEN')">⏳ ISWC Bekleyen</div>
+      <div class="chip" data-f="MESAM_BEKLEYEN" onclick="filtreSec('MESAM_BEKLEYEN')">🟡 MESAM Başvuruda / Onayda</div>
+      <div class="chip" data-f="MESAM_YOK" onclick="filtreSec('MESAM_YOK')">⚠️ Yayında Ama MESAM'da Yok</div>
+      <div class="chip" data-f="KITAP_EKSIK" onclick="filtreSec('KITAP_EKSIK')">📖 Kitapta Yok / Taslak</div>
+      <div class="chip" data-f="BESTE_BEKLEYEN" onclick="filtreSec('BESTE_BEKLEYEN')">🟣 Beste / Yükleme Bekleyen</div>
+      <div class="chip" data-f="ISWC_BEKLEYEN" onclick="filtreSec('ISWC_BEKLEYEN')">🔵 ISWC Bekleyen</div>
       <div class="chip" data-f="TAM" onclick="filtreSec('TAM')">✅ Üçü de Tamam</div>
     </div>
 
     <div id="eserListesi" class="list"></div>
-    <button class="fab" onclick="modalAc(null)">+</button>
+    <button class="fab" title="Yeni Eser Ekle" onclick="modalAc(null)">+</button>
   </div>
 
   <!-- 3. EKLEME / DÜZENLEME MODALI -->
@@ -543,10 +303,12 @@
         <button class="icon-btn" onclick="modalKapat()">✕</button>
       </div>
 
+      <div id="dupWarning" class="dup-warn hidden"></div>
+
       <input type="hidden" id="f_id" />
       <div class="field">
         <label>Eser / Şiir Adı</label>
-        <input type="text" id="f_ad" placeholder="Örn: Sessiz Çığlık" />
+        <input type="text" id="f_ad" placeholder="Örn: Sessiz Çığlık" oninput="mukerrerKontrol()" />
       </div>
 
       <div class="row-2">
@@ -567,14 +329,16 @@
 
       <div class="field">
         <label>İlk Dize</label>
-        <input type="text" id="f_ilkDize" placeholder="Şiirin / şarkının ilk satırı..." />
+        <input type="text" id="f_ilkDize" placeholder="Şiirin / şarkının ilk satırı..." oninput="mukerrerKontrol()" />
       </div>
 
-      <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;">Platform Durumları (Dokunarak Aç/Kapat)</label>
-      <div class="switch-grid">
-        <div id="sw_kitap" class="sw-box" onclick="toggleSw('kitap')">📖<span>Şiir Kitabı</span></div>
-        <div id="sw_dk" class="sw-box" onclick="toggleSw('dk')">🎧<span>DistroKid</span></div>
-        <div id="sw_mesam" class="sw-box" onclick="toggleSw('mesam')">🏛️<span>MESAM</span></div>
+      <div class="field">
+        <label>📖 Şiir Kitabı Durumu</label>
+        <select id="f_kitapDurum" onchange="kitapDurumDegisti()">
+          <option value="YOK">🔴 Kitapta Yok</option>
+          <option value="TASLAK">🟡 Yeni Baskıya Eklenecek (Taslak)</option>
+          <option value="VAR">🟢 Kitapta Eklendi</option>
+        </select>
       </div>
 
       <div class="row-2">
@@ -587,8 +351,30 @@
           </select>
         </div>
         <div class="field">
-          <label>DistroKid Versiyon / Not</label>
-          <input type="text" id="f_dkNot" placeholder="Single, Anadolu Rock, EP..." />
+          <label>🎧 DistroKid / Beste Durumu</label>
+          <select id="f_dkDurum">
+            <option value="YOK">🔴 Bestelenmedi</option>
+            <option value="BESTE">🟣 Beste / Kayıt Aşamasında</option>
+            <option value="YUKLENDI">🟡 Yüklendi (Yayın Bekliyor)</option>
+            <option value="YAYINDA">🟢 Yayında</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>🏛️ MESAM Durumu</label>
+          <select id="f_mesamDurum">
+            <option value="YOK">🔴 Kayıtsız</option>
+            <option value="BASVURULDU">🟡 Başvuruldu (Onay Sürecinde)</option>
+            <option value="REVIZE">🟠 Revize / Eksik Evrak</option>
+            <option value="ISWC_BEKLIYOR">🔵 Onaylandı (ISWC Bekliyor)</option>
+            <option value="KAYITLI">🟢 Kayıtlı (Tamam)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>MESAM Başvuru Tarihi</label>
+          <input type="date" id="f_mesamTarih" />
         </div>
       </div>
 
@@ -603,9 +389,30 @@
         </div>
       </div>
 
+      <div class="row-2">
+        <div class="field">
+          <label>DistroKid Versiyon / Not</label>
+          <input type="text" id="f_dkNot" placeholder="Single, Anadolu Rock, EP..." />
+        </div>
+        <div class="field">
+          <label>ISRC / Yayın Tarihi</label>
+          <input type="text" id="f_isrc" placeholder="TR... veya 2026-12-18" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Hak Sahibi / Pay Oranı</label>
+        <input type="text" id="f_hakSahibi" placeholder="%100 Yücel Aydın veya %50 Ortak" />
+      </div>
+
       <div class="field">
         <label>Genel Notlar</label>
-        <textarea id="f_notlar" rows="2" placeholder="Ek açıklama veya hatırlatma..."></textarea>
+        <textarea id="f_notlar" rows="2" placeholder="Ek açıklama, onay takibi veya hatırlatma..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>📜 Şiir / Güfte Tam Metni (İsteğe Bağlı)</label>
+        <textarea id="f_gufte" rows="5" placeholder="Şiirin tam metnini buraya yapıştırabilirsiniz..."></textarea>
       </div>
 
       <div class="modal-btns">
@@ -615,22 +422,50 @@
     </div>
   </div>
 
+  <!-- 4. HIZLI DURUM DEĞİŞTİRME MODALI -->
+  <div id="quickModal" class="modal-bg hidden" onclick="if(event.target===this)quickKapat()">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 id="quickTitle">Durum Seç</h2>
+        <button class="icon-btn" onclick="quickKapat()">✕</button>
+      </div>
+      <div id="quickOptions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
   <script>
-    // APPS SCRIPT WEB APP URL'NİZ DOĞRUDAN TANIMLANDI
     const API_URL = "https://script.google.com/macros/s/AKfycby1BpcfU6kwOlI0vWC7jByZ9sp-XfryEU_FCuViEq7cTC5M8EUfQ2AtusbMclRSbNNd2g/exec";
 
     let geciciSifre = "";
     let tumEserler = [];
     let aktifFiltre = "ALL";
-    let swState = { kitap: false, dk: false, mesam: false };
+    let acikGufteler = {};
+    let quickCtx = null;
     let deferredPrompt = null;
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/eserler/sw.js").catch(() => {});
-    }
-    if (navigator.storage && navigator.storage.persist) {
-      navigator.storage.persist().catch(() => {});
-    }
+    const KITAP_MAP = {
+      YOK: { lbl: "Kitapta Yok", cls: "s-err" },
+      TASLAK: { lbl: "Kitap Taslağı", cls: "s-warn" },
+      VAR: { lbl: "Kitapta Var", cls: "s-ok" }
+    };
+    const DK_MAP = {
+      YOK: { lbl: "Bestesiz", cls: "s-err" },
+      BESTE: { lbl: "Beste/Kayıt", cls: "s-purple" },
+      YUKLENDI: { lbl: "Yüklendi", cls: "s-warn" },
+      YAYINDA: { lbl: "Yayında", cls: "s-ok" }
+    };
+    const MESAM_MAP = {
+      YOK: { lbl: "MESAM Yok", cls: "s-err" },
+      BASVURULDU: { lbl: "Onayda", cls: "s-warn" },
+      REVIZE: { lbl: "Revize", cls: "s-warn" },
+      ISWC_BEKLIYOR: { lbl: "ISWC Bekliyor", cls: "s-info" },
+      KAYITLI: { lbl: "Kayıtlı", cls: "s-ok" }
+    };
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/eserler/sw.js").catch(() => {});
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
@@ -638,7 +473,6 @@
       document.getElementById("installLoginBtn").classList.remove("hidden");
       document.getElementById("installTopBtn").classList.remove("hidden");
     });
-
     async function uygulamaYukle() {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -646,49 +480,35 @@
       deferredPrompt = null;
     }
 
-    // PWA 12 SAAT KALICI OTURUM YÖNETİMİ (LocalStorage + Kalıcı Cookie Yedekli)
     function oturumKaydet(token, expiresAt) {
-      const veri = JSON.stringify({ token: token, expiresAt: expiresAt });
+      const veri = JSON.stringify({ token, expiresAt });
       try { localStorage.setItem("sn_session_v2", veri); } catch (_) {}
       const kalanSn = Math.max(1, Math.floor((expiresAt - Date.now()) / 1000));
       document.cookie = "sn_session_v2=" + encodeURIComponent(veri) + "; path=/; max-age=" + kalanSn + "; SameSite=Lax";
     }
-
     function oturumSil() {
       try { localStorage.removeItem("sn_session_v2"); } catch (_) {}
       document.cookie = "sn_session_v2=; path=/; max-age=0; SameSite=Lax";
     }
-
     function oturumAl() {
       let raw = null;
       try { raw = localStorage.getItem("sn_session_v2"); } catch (_) {}
       if (!raw) {
-        const eslesme = document.cookie.match(/(?:^|;\s*)sn_session_v2=([^;]+)/);
-        if (eslesme) {
-          raw = decodeURIComponent(eslesme[1]);
-          try { localStorage.setItem("sn_session_v2", raw); } catch (_) {}
-        }
+        const m = document.cookie.match(/(?:^|;\s*)sn_session_v2=([^;]+)/);
+        if (m) { raw = decodeURIComponent(m[1]); try { localStorage.setItem("sn_session_v2", raw); } catch (_) {} }
       }
       if (!raw) return null;
       try {
         const s = JSON.parse(raw);
-        if (!s.token || !s.expiresAt || Date.now() > Number(s.expiresAt)) {
-          oturumSil();
-          return null;
-        }
+        if (!s.token || !s.expiresAt || Date.now() > Number(s.expiresAt)) { oturumSil(); return null; }
         return s;
-      } catch (_) {
-        oturumSil();
-        return null;
-      }
+      } catch (_) { oturumSil(); return null; }
     }
 
     window.onload = function () {
       oturumKontrol();
       setInterval(sureSayaciGuncelle, 15000);
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "visible") sureSayaciGuncelle();
-      });
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sureSayaciGuncelle(); });
     };
 
     function oturumKontrol() {
@@ -706,93 +526,61 @@
 
     function sureSayaciGuncelle() {
       const s = oturumAl();
-      if (!s) {
-        if (!document.getElementById("appView").classList.contains("hidden")) cikisYap(false);
-        return;
-      }
-      const kalanMs = s.expiresAt - Date.now();
-      const saat = Math.floor(kalanMs / 3600000);
-      const dk = Math.floor((kalanMs % 3600000) / 60000);
-      document.getElementById("timerBadge").textContent = `🔓 ${saat}s ${dk}dk`;
+      if (!s) { if (!document.getElementById("appView").classList.contains("hidden")) cikisYap(false); return; }
+      const k = s.expiresAt - Date.now();
+      document.getElementById("timerBadge").textContent = `🔓 ${Math.floor(k / 3600000)}s ${Math.floor((k % 3600000) / 60000)}dk`;
     }
 
     async function apiIstek(payload) {
       const res = await fetch(API_URL, {
-        method: "POST",
-        redirect: "follow",
+        method: "POST", redirect: "follow",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
       return await res.json();
     }
 
-    // 1. ADIM: ŞİFREYİ GÖNDER VE 2FA KODU İSTE
     async function kodIste(method) {
       const pwd = document.getElementById("pwdInput").value;
       const errEl = document.getElementById("loginErr");
       errEl.textContent = "";
-      if (!pwd) {
-        errEl.textContent = "Lütfen önce uygulama şifrenizi girin.";
-        return;
-      }
-
+      if (!pwd) { errEl.textContent = "Lütfen önce uygulama şifrenizi girin."; return; }
       const btn = document.getElementById("sendOtpBtn");
-      btn.disabled = true;
-      btn.textContent = "Kontrol ediliyor...";
+      btn.disabled = true; btn.textContent = "Kontrol ediliyor...";
       try {
-        const sonuc = await apiIstek({ action: "request_otp", password: pwd, method: method });
-        if (!sonuc.ok) {
-          errEl.textContent = sonuc.error || "Doğrulama başlatılamadı.";
-        } else {
+        const sonuc = await apiIstek({ action: "request_otp", password: pwd, method });
+        if (!sonuc.ok) errEl.textContent = sonuc.error || "Doğrulama başlatılamadı.";
+        else {
           geciciSifre = pwd;
           document.getElementById("step1Box").classList.add("hidden");
           document.getElementById("step2Box").classList.remove("hidden");
-          document.getElementById("otpInfo").textContent =
-            sonuc.mode === "authenticator"
-              ? "Google Authenticator uygulamasındaki 6 haneli kodu girin."
-              : `✓ ${sonuc.maskedEmail} adresine 6 haneli doğrulama kodu gönderildi.`;
+          document.getElementById("otpInfo").textContent = sonuc.mode === "authenticator"
+            ? "Google Authenticator uygulamasındaki 6 haneli kodu girin."
+            : `✓ ${sonuc.maskedEmail} adresine 6 haneli kod gönderildi.`;
           document.getElementById("otpInput").value = "";
           document.getElementById("otpInput").focus();
         }
-      } catch (e) {
-        errEl.textContent = "Sunucuya ulaşılamadı. Apps Script dağıtımında erişimin 'Herkes' olduğundan emin olun.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Gmail'ime Doğrulama Kodu Gönder";
-      }
+      } catch (e) { errEl.textContent = "Sunucuya ulaşılamadı."; }
+      finally { btn.disabled = false; btn.textContent = "Gmail'ime Doğrulama Kodu Gönder"; }
     }
 
-    // 2. ADIM: 6 HANELİ KODU DOĞRULA VE 12 SAATLİK OTURUMU AÇ
     async function koduDogrula() {
       const otp = document.getElementById("otpInput").value.trim();
       const errEl = document.getElementById("loginErr");
       errEl.textContent = "";
-      if (otp.length !== 6) {
-        errEl.textContent = "Lütfen 6 haneli kodu eksiksiz girin.";
-        return;
-      }
-
+      if (otp.length !== 6) { errEl.textContent = "Lütfen 6 haneli kodu girin."; return; }
       const btn = document.getElementById("verifyBtn");
-      btn.disabled = true;
-      btn.textContent = "Doğrulanıyor...";
+      btn.disabled = true; btn.textContent = "Doğrulanıyor...";
       try {
-        const sonuc = await apiIstek({ action: "verify_otp", password: geciciSifre, otp: otp });
-        if (!sonuc.ok) {
-          errEl.textContent = sonuc.error || "Kod doğrulanamadı.";
-        } else {
+        const sonuc = await apiIstek({ action: "verify_otp", password: geciciSifre, otp });
+        if (!sonuc.ok) errEl.textContent = sonuc.error || "Kod doğrulanamadı.";
+        else {
           oturumKaydet(sonuc.token, sonuc.expiresAt);
-          geciciSifre = "";
-          document.getElementById("pwdInput").value = "";
-          document.getElementById("otpInput").value = "";
-          geriDon();
-          oturumKontrol();
+          geciciSifre = ""; document.getElementById("pwdInput").value = "";
+          geriDon(); oturumKontrol();
         }
-      } catch (e) {
-        errEl.textContent = "Bağlantı hatası oluştu.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Doğrula ve Giriş Yap (12 Saat Açık)";
-      }
+      } catch (e) { errEl.textContent = "Bağlantı hatası oluştu."; }
+      finally { btn.disabled = false; btn.textContent = "Doğrula ve Giriş Yap (12 Saat Açık)"; }
     }
 
     function geriDon() {
@@ -804,36 +592,21 @@
     async function cikisYap(kullaniciIstegi) {
       if (kullaniciIstegi && !confirm("Oturumu kapatmak istediğinize emin misiniz?")) return;
       const s = oturumAl();
-      oturumSil();
-      tumEserler = [];
-      oturumKontrol();
-      if (s && s.token) {
-        apiIstek({ action: "logout", token: s.token }).catch(() => {});
-      }
+      oturumSil(); tumEserler = []; oturumKontrol();
+      if (s && s.token) apiIstek({ action: "logout", token: s.token }).catch(() => {});
     }
 
     async function verileriYenile() {
       const s = oturumAl();
       if (!s) return oturumKontrol();
       const listEl = document.getElementById("eserListesi");
-      if (!tumEserler.length) {
-        listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:30px;">Veriler yükleniyor...</div>`;
-      }
+      if (!tumEserler.length) listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:30px;">Veriler yükleniyor...</div>`;
       try {
         const sonuc = await apiIstek({ action: "list", token: s.token });
-        if (sonuc.authError) {
-          oturumSil();
-          return oturumKontrol();
-        }
-        if (sonuc.ok) {
-          tumEserler = sonuc.items || [];
-          listeyiCiz();
-        } else {
-          listEl.innerHTML = `<div style="text-align:center;color:var(--err);padding:30px;">${escapeHtml_(sonuc.error || "Veri alınamadı.")}</div>`;
-        }
-      } catch (e) {
-        listEl.innerHTML = `<div style="text-align:center;color:var(--err);padding:30px;">Bağlantı hatası oluştu. Yenile (↻) butonuna dokunun.</div>`;
-      }
+        if (sonuc.authError) { oturumSil(); return oturumKontrol(); }
+        if (sonuc.ok) { tumEserler = sonuc.items || []; listeyiCiz(); }
+        else listEl.innerHTML = `<div style="text-align:center;color:var(--err);padding:30px;">${escapeHtml_(sonuc.error)}</div>`;
+      } catch (e) { listEl.innerHTML = `<div style="text-align:center;color:var(--err);padding:30px;">Bağlantı hatası. ↻ ile tekrar deneyin.</div>`; }
     }
 
     function filtreSec(f) {
@@ -845,71 +618,178 @@
       listeyiCiz();
     }
 
-    function listeyiCiz() {
+    function eserTamamMi(e) {
+      return e.kitapDurum === "VAR" && e.dkDurum === "YAYINDA" && e.mesamDurum === "KAYITLI";
+    }
+    function eserEksikSkoru(e) {
+      let s = 0;
+      if (e.mesamDurum === "BASVURULDU" || e.mesamDurum === "REVIZE") s += 4;
+      if (e.dkDurum === "YAYINDA" && e.mesamDurum === "YOK") s += 3;
+      if (e.mesamDurum === "ISWC_BEKLIYOR") s += 2;
+      if (e.kitapDurum !== "VAR") s += 1;
+      return s;
+    }
+
+    function getFilteredList() {
       const kat = document.getElementById("catSelect").value;
       const q = (document.getElementById("searchInput").value || "").toLocaleLowerCase("tr-TR").trim();
+      const sortMode = document.getElementById("sortSelect").value;
       const katBazli = tumEserler.filter((e) => (kat === "ALL" ? true : e.kategori === kat));
 
       document.getElementById("numAll").textContent = katBazli.length;
-      document.getElementById("numTam").textContent = katBazli.filter((e) => e.kitapVar && e.dkVar && e.mesamVar).length;
-      document.getElementById("numKitapEksik").textContent = katBazli.filter((e) => e.dkVar && !e.kitapVar).length;
-      document.getElementById("numMesamEksik").textContent = katBazli.filter((e) => e.dkVar && !e.mesamVar).length;
+      document.getElementById("numTam").textContent = katBazli.filter(eserTamamMi).length;
+      document.getElementById("numMesamBek").textContent = katBazli.filter((e) => e.mesamDurum === "BASVURULDU" || e.mesamDurum === "REVIZE").length;
+      document.getElementById("numMesamYok").textContent = katBazli.filter((e) => e.dkDurum === "YAYINDA" && e.mesamDurum === "YOK").length;
 
-      const sonuc = katBazli.filter((e) => {
-        if (aktifFiltre === "TAM" && !(e.kitapVar && e.dkVar && e.mesamVar)) return false;
-        if (aktifFiltre === "MESAM_EKSIK" && !(e.dkVar && !e.mesamVar)) return false;
-        if (aktifFiltre === "KITAP_EKSIK" && !(e.dkVar && !e.kitapVar)) return false;
-        if (aktifFiltre === "DK_EKSIK" && !(e.kitapVar && !e.dkVar)) return false;
-        if (aktifFiltre === "ISWC_BEKLEYEN" && !(e.mesamVar && !e.iswc)) return false;
+      let sonuc = katBazli.filter((e) => {
+        if (aktifFiltre === "TAM" && !eserTamamMi(e)) return false;
+        if (aktifFiltre === "MESAM_BEKLEYEN" && !(e.mesamDurum === "BASVURULDU" || e.mesamDurum === "REVIZE")) return false;
+        if (aktifFiltre === "MESAM_YOK" && !(e.dkDurum === "YAYINDA" && e.mesamDurum === "YOK")) return false;
+        if (aktifFiltre === "KITAP_EKSIK" && e.kitapDurum === "VAR") return false;
+        if (aktifFiltre === "BESTE_BEKLEYEN" && e.dkDurum === "YAYINDA") return false;
+        if (aktifFiltre === "ISWC_BEKLEYEN" && e.mesamDurum !== "ISWC_BEKLIYOR") return false;
         if (!q) return true;
-        const metin = `${e.ad} ${e.ilkDize} ${e.mesamNo} ${e.iswc} ${e.dkNot} ${e.notlar}`.toLocaleLowerCase("tr-TR");
-        return metin.includes(q);
+        return `${e.ad} ${e.ilkDize} ${e.mesamNo} ${e.iswc} ${e.dkNot} ${e.notlar} ${e.hakSahibi}`.toLocaleLowerCase("tr-TR").includes(q);
       });
 
+      if (sortMode === "SIRA_NO") {
+        sonuc.sort((a, b) => (Number(a.kitapSira) || 9999) - (Number(b.kitapSira) || 9999));
+      } else if (sortMode === "AZ") {
+        sonuc.sort((a, b) => a.ad.localeCompare(b.ad, "tr-TR"));
+      } else if (sortMode === "GUNCEL") {
+        sonuc.sort((a, b) => String(b.guncelleme).localeCompare(String(a.guncelleme)));
+      } else {
+        sonuc.sort((a, b) => eserEksikSkoru(b) - eserEksikSkoru(a) || (Number(a.kitapSira) || 9999) - (Number(b.kitapSira) || 9999));
+      }
+      return sonuc;
+    }
+
+    function listeyiCiz() {
+      const sonuc = getFilteredList();
+      document.getElementById("resultCount").textContent = `${sonuc.length} eser`;
       const listEl = document.getElementById("eserListesi");
       if (!sonuc.length) {
         listEl.innerHTML = `<div style="text-align:center;color:var(--muted);padding:32px;">Bu filtreye uygun eser bulunamadı.</div>`;
         return;
       }
 
-      listEl.innerHTML = sonuc
-        .map(
-          (e) => `
-        <div class="item-card" onclick='modalAc(${JSON.stringify(e.id)})'>
-          <div class="item-head">
-            <div class="item-title">${e.kitapSira ? "#" + e.kitapSira + " • " : ""}${escapeHtml_(e.ad)}</div>
-            <span class="cat-tag">${escapeHtml_(e.kategori)}</span>
-          </div>
-          ${e.ilkDize ? `<div class="first-line">"${escapeHtml_(e.ilkDize)}"</div>` : ""}
-          <div class="badges">
-            <span class="b-pill ${e.kitapVar ? "b-ok" : "b-no"}">📖 Kitap: ${e.kitapVar ? "Var" : "Yok"}</span>
-            <span class="b-pill ${e.dkVar ? "b-ok" : "b-no"}">🎧 DistroKid: ${e.dkVar ? "Var" : "Yok"}</span>
-            <span class="b-pill ${e.mesamVar ? "b-ok" : "b-no"}">🏛️ MESAM: ${e.mesamVar ? "Var" : "Yok"}</span>
-          </div>
-          ${
-            e.mesamNo || e.dkNot || e.notlar
-              ? `
+      listEl.innerHTML = sonuc.map((e) => {
+        const km = KITAP_MAP[e.kitapDurum] || KITAP_MAP.YOK;
+        const dm = DK_MAP[e.dkDurum] || DK_MAP.YOK;
+        const mm = MESAM_MAP[e.mesamDurum] || MESAM_MAP.YOK;
+        const gufteAcik = Boolean(acikGufteler[e.id]);
+        const mesamDetay = e.mesamNo
+          ? `MESAM: ${escapeHtml_(e.mesamNo)}${e.iswc ? " • " + escapeHtml_(e.iswc) : " • ISWC Yok"}${e.mesamBasvuruTarihi ? " • Başvuru: " + escapeHtml_(e.mesamBasvuruTarihi) : ""}`
+          : (e.mesamBasvuruTarihi ? `Başvuru: ${escapeHtml_(e.mesamBasvuruTarihi)}` : (e.dkNot || e.notlar || ""));
+
+        return `
+          <div class="item-card">
+            <div class="item-head">
+              <div class="item-title" onclick='modalAc(${JSON.stringify(e.id)})'>${e.kitapSira ? "#" + e.kitapSira + " • " : ""}${escapeHtml_(e.ad)}</div>
+              <div class="head-right">
+                ${e.gufteMetni ? `<button class="mini-btn" title="Güfte Metni" onclick='gufteToggle(${JSON.stringify(e.id)})'>📜</button>` : ""}
+                <button class="mini-btn" title="Bilgileri Kopyala" onclick='kopyala(${JSON.stringify(e.id)})'>📋</button>
+                <span class="cat-tag">${escapeHtml_(e.kategori)}</span>
+              </div>
+            </div>
+            ${e.ilkDize ? `<div class="first-line" onclick='modalAc(${JSON.stringify(e.id)})'>"${escapeHtml_(e.ilkDize)}"</div>` : ""}
+            <div class="badges">
+              <span class="s-pill ${km.cls}" onclick='hizliSec(${JSON.stringify(e.id)}, "kitapDurum")'>📖 ${km.lbl}</span>
+              <span class="s-pill ${dm.cls}" onclick='hizliSec(${JSON.stringify(e.id)}, "dkDurum")'>🎧 ${dm.lbl}</span>
+              <span class="s-pill ${mm.cls}" onclick='hizliSec(${JSON.stringify(e.id)}, "mesamDurum")'>🏛️ ${mm.lbl}</span>
+            </div>
             <div class="meta-line">
-              <span>${
-                e.mesamNo
-                  ? "MESAM: " + escapeHtml_(e.mesamNo) + (e.iswc ? " • " + escapeHtml_(e.iswc) : " • ISWC Bekliyor")
-                  : e.dkNot
-                  ? escapeHtml_(e.dkNot)
-                  : escapeHtml_(e.notlar)
-              }</span>
-              <span>Düzenle ›</span>
-            </div>`
-              : ""
-          }
-        </div>
-      `
-        )
-        .join("");
+              <span>${escapeHtml_(mesamDetay)}</span>
+              <span class="edit-link" onclick='modalAc(${JSON.stringify(e.id)})'>Düzenle ›</span>
+            </div>
+            ${gufteAcik && e.gufteMetni ? `<div class="gufte-box">${escapeHtml_(e.gufteMetni)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
-    function toggleSw(key) {
-      swState[key] = !swState[key];
-      document.getElementById("sw_" + key).classList.toggle("on", swState[key]);
+    function gufteToggle(id) {
+      acikGufteler[id] = !acikGufteler[id];
+      listeyiCiz();
+    }
+
+    function kopyala(id) {
+      const e = tumEserler.find((x) => x.id === id);
+      if (!e) return;
+      const metin = [
+        `Eser: ${e.ad}`,
+        e.ilkDize ? `İlk Dize: ${e.ilkDize}` : "",
+        e.mesamNo ? `MESAM No: ${e.mesamNo}` : "",
+        e.iswc ? `ISWC: ${e.iswc}` : "",
+        e.hakSahibi ? `Hak Sahibi: ${e.hakSahibi}` : ""
+      ].filter(Boolean).join(" | ");
+      navigator.clipboard?.writeText(metin).then(() => toast("📋 Eser bilgileri kopyalandı"));
+    }
+
+    function hizliSec(id, field) {
+      const e = tumEserler.find((x) => x.id === id);
+      if (!e) return;
+      quickCtx = { id, field };
+      const map = field === "kitapDurum" ? KITAP_MAP : field === "dkDurum" ? DK_MAP : MESAM_MAP;
+      const baslik = field === "kitapDurum" ? "📖 Şiir Kitabı Durumu" : field === "dkDurum" ? "🎧 DistroKid / Beste Durumu" : "🏛️ MESAM Durumu";
+      document.getElementById("quickTitle").textContent = `${e.ad} — ${baslik}`;
+      document.getElementById("quickOptions").innerHTML = Object.keys(map).map((k) => `
+        <button class="quick-opt" onclick='hizliKaydet(${JSON.stringify(k)})'>${map[k].lbl}</button>
+      `).join("");
+      document.getElementById("quickModal").classList.remove("hidden");
+    }
+
+    function quickKapat() { document.getElementById("quickModal").classList.add("hidden"); quickCtx = null; }
+
+    async function hizliKaydet(value) {
+      if (!quickCtx) return;
+      const { id, field } = quickCtx;
+      quickKapat();
+      const s = oturumAl();
+      if (!s) return oturumKontrol();
+
+      // Optimistic UI güncellemesi
+      const target = tumEserler.find((x) => x.id === id);
+      if (target) {
+        target[field] = value;
+        if (field === "mesamDurum" && value === "BASVURULDU" && !target.mesamBasvuruTarihi) {
+          target.mesamBasvuruTarihi = new Date().toISOString().slice(0, 10);
+        }
+        listeyiCiz();
+      }
+      toast("Durum güncelleniyor...");
+      const sonuc = await apiIstek({ action: "quick_status", token: s.token, id, field, value });
+      if (sonuc.authError) { oturumSil(); return oturumKontrol(); }
+      if (sonuc.ok) { tumEserler = sonuc.items; listeyiCiz(); toast("✓ Kaydedildi"); }
+    }
+
+    function kitapDurumDegisti() {
+      const kd = document.getElementById("f_kitapDurum").value;
+      const siraEl = document.getElementById("f_kitapSira");
+      if (kd === "VAR" && !siraEl.value) {
+        const maxSira = tumEserler.reduce((m, x) => Math.max(m, Number(x.kitapSira) || 0), 0);
+        siraEl.value = maxSira + 1;
+      }
+    }
+
+    function mukerrerKontrol() {
+      const id = document.getElementById("f_id").value;
+      const ad = (document.getElementById("f_ad").value || "").toLocaleLowerCase("tr-TR").trim();
+      const dize = (document.getElementById("f_ilkDize").value || "").toLocaleLowerCase("tr-TR").trim();
+      const warnEl = document.getElementById("dupWarning");
+      if (ad.length < 3 && dize.length < 10) { warnEl.classList.add("hidden"); return; }
+
+      const eslesen = tumEserler.filter((x) => {
+        if (x.id === id) return false;
+        const xAd = (x.ad || "").toLocaleLowerCase("tr-TR");
+        const xDize = (x.ilkDize || "").toLocaleLowerCase("tr-TR");
+        return (ad.length >= 3 && (xAd.includes(ad) || ad.includes(xAd))) ||
+               (dize.length >= 12 && xDize && (xDize.includes(dize) || dize.includes(xDize)));
+      });
+      if (eslesen.length) {
+        warnEl.textContent = `⚠️ Benzer kayıt bulundu: ${eslesen.slice(0, 3).map((x) => x.ad).join(", ")}`;
+        warnEl.classList.remove("hidden");
+      } else { warnEl.classList.add("hidden"); }
     }
 
     function modalAc(id) {
@@ -920,83 +800,94 @@
       document.getElementById("f_kategori").value = item ? item.kategori : "Özgün";
       document.getElementById("f_kitapSira").value = item ? item.kitapSira : "";
       document.getElementById("f_ilkDize").value = item ? item.ilkDize : "";
+      document.getElementById("f_kitapDurum").value = item ? item.kitapDurum : "YOK";
       document.getElementById("f_kitapBolum").value = item ? item.kitapBolum : "";
-      document.getElementById("f_dkNot").value = item ? item.dkNot : "";
+      document.getElementById("f_dkDurum").value = item ? item.dkDurum : "YOK";
+      document.getElementById("f_mesamDurum").value = item ? item.mesamDurum : "YOK";
+      document.getElementById("f_mesamTarih").value = item ? item.mesamBasvuruTarihi : "";
       document.getElementById("f_mesamNo").value = item ? item.mesamNo : "";
       document.getElementById("f_iswc").value = item ? item.iswc : "";
+      document.getElementById("f_dkNot").value = item ? item.dkNot : "";
+      document.getElementById("f_isrc").value = item ? item.isrcBilgi : "";
+      document.getElementById("f_hakSahibi").value = item ? item.hakSahibi : "%100 Yücel Aydın";
       document.getElementById("f_notlar").value = item ? item.notlar : "";
-
-      swState = {
-        kitap: item ? Boolean(item.kitapVar) : false,
-        dk: item ? Boolean(item.dkVar) : false,
-        mesam: item ? Boolean(item.mesamVar) : false
-      };
-      ["kitap", "dk", "mesam"].forEach((k) => document.getElementById("sw_" + k).classList.toggle("on", swState[k]));
+      document.getElementById("f_gufte").value = item ? item.gufteMetni : "";
       document.getElementById("delBtn").classList.toggle("hidden", !item);
+      document.getElementById("dupWarning").classList.add("hidden");
       document.getElementById("editModal").classList.remove("hidden");
     }
 
-    function modalKapat() {
-      document.getElementById("editModal").classList.add("hidden");
-    }
+    function modalKapat() { document.getElementById("editModal").classList.add("hidden"); }
 
     async function eserKaydet() {
       const s = oturumAl();
       if (!s) return oturumKontrol();
       const ad = document.getElementById("f_ad").value.trim();
-      if (!ad) {
-        alert("Eser adı boş bırakılamaz.");
-        return;
-      }
+      if (!ad) { alert("Eser adı boş bırakılamaz."); return; }
 
       const btn = document.getElementById("saveBtn");
-      btn.disabled = true;
-      btn.textContent = "Kaydediliyor...";
+      btn.disabled = true; btn.textContent = "Kaydediliyor...";
       try {
         const item = {
           id: document.getElementById("f_id").value,
-          ad: ad,
+          ad,
           kategori: document.getElementById("f_kategori").value,
           kitapSira: document.getElementById("f_kitapSira").value,
           ilkDize: document.getElementById("f_ilkDize").value.trim(),
-          kitapVar: swState.kitap,
-          dkVar: swState.dk,
-          mesamVar: swState.mesam,
+          kitapDurum: document.getElementById("f_kitapDurum").value,
           kitapBolum: document.getElementById("f_kitapBolum").value,
-          dkNot: document.getElementById("f_dkNot").value.trim(),
+          dkDurum: document.getElementById("f_dkDurum").value,
+          mesamDurum: document.getElementById("f_mesamDurum").value,
+          mesamBasvuruTarihi: document.getElementById("f_mesamTarih").value,
           mesamNo: document.getElementById("f_mesamNo").value.trim(),
           iswc: document.getElementById("f_iswc").value.trim(),
-          notlar: document.getElementById("f_notlar").value.trim()
+          dkNot: document.getElementById("f_dkNot").value.trim(),
+          isrcBilgi: document.getElementById("f_isrc").value.trim(),
+          hakSahibi: document.getElementById("f_hakSahibi").value.trim(),
+          notlar: document.getElementById("f_notlar").value.trim(),
+          gufteMetni: document.getElementById("f_gufte").value
         };
-        const sonuc = await apiIstek({ action: "save", token: s.token, item: item });
-        if (sonuc.authError) {
-          oturumSil();
-          return oturumKontrol();
-        }
-        if (sonuc.ok) {
-          tumEserler = sonuc.items;
-          modalKapat();
-          listeyiCiz();
-        } else {
-          alert(sonuc.error || "Kayıt hatası.");
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Kaydet ve Güncelle";
-      }
+        const sonuc = await apiIstek({ action: "save", token: s.token, item });
+        if (sonuc.authError) { oturumSil(); return oturumKontrol(); }
+        if (sonuc.ok) { tumEserler = sonuc.items; modalKapat(); listeyiCiz(); toast("✓ Eser kaydedildi"); }
+        else alert(sonuc.error || "Kayıt hatası.");
+      } finally { btn.disabled = false; btn.textContent = "Kaydet ve Güncelle"; }
     }
 
     async function eserSil() {
       const id = document.getElementById("f_id").value;
-      if (!id || !confirm("Bu eseri listeden kalıcı olarak silmek istediğinize emin misiniz?")) return;
+      if (!id || !confirm("Bu eseri kalıcı olarak silmek istediğinize emin misiniz?")) return;
       const s = oturumAl();
       if (!s) return oturumKontrol();
-      const sonuc = await apiIstek({ action: "delete", token: s.token, id: id });
-      if (sonuc.ok) {
-        tumEserler = sonuc.items;
-        modalKapat();
-        listeyiCiz();
-      }
+      const sonuc = await apiIstek({ action: "delete", token: s.token, id });
+      if (sonuc.ok) { tumEserler = sonuc.items; modalKapat(); listeyiCiz(); toast("Silindi"); }
+    }
+
+    function csvIndir() {
+      const liste = getFilteredList();
+      const cols = ["Sıra", "Eser Adı", "Kategori", "Kitap Durumu", "DistroKid Durumu", "MESAM Durumu", "Başvuru Tarihi", "MESAM No", "ISWC", "Hak Sahibi", "Notlar"];
+      const rows = liste.map((e) => [
+        e.kitapSira, e.ad, e.kategori, e.kitapDurum, e.dkDurum, e.mesamDurum,
+        e.mesamBasvuruTarihi, e.mesamNo, e.iswc, e.hakSahibi, e.notlar
+      ]);
+      const csv = "\uFEFF" + [cols, ...rows].map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sonsuz_notalar_${aktifFiltre.toLowerCase()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast("📥 CSV indirildi");
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2200);
     }
 
     function escapeHtml_(s) {
