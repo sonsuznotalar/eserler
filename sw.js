@@ -2,7 +2,10 @@ const CACHE_NAME = "sonsuz-notalar-v3";
 const STATIC_ASSETS = [
   "/eserler/",
   "/eserler/index.html",
-  "/eserler/manifest.json"
+  "/eserler/manifest.json",
+  "/eserler/icon-192.png",
+  "/eserler/icon-512.png",
+  "/eserler/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -24,7 +27,6 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Apps Script ve POST isteklerini önbelleğe alma, doğrudan canlı sunucudan çek
   if (
     event.request.method !== "GET" ||
     event.request.url.includes("script.google.com") ||
@@ -33,7 +35,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Ağ öncelikli çalış: internet varken en güncel index.html gelsin, kesilirse önbellekten açsın
   event.respondWith(
     fetch(event.request)
       .then((response) => {
